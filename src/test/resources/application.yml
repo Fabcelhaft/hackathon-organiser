@@ -26,6 +26,10 @@ spring:
   sql:
     init:
       mode: always
+  # Mirrors src/main/resources/application.yml (Boot 4 property name).
+  http:
+    codecs:
+      max-in-memory-size: 11MB
   # Mirrors src/main/resources/application.yml: Spring Framework 7.1 caps multipart disk usage per
   # part at 1 MB by default, which would 500 the oversize-upload ITs before the service validates.
   webflux:

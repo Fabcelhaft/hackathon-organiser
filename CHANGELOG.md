@@ -33,3 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Deferred
 
 - axe-core Playwright integration stays on 4.10.1; the newer major bump is postponed.
+
+### Fixed
+
+- Codec in-memory limit: renamed `spring.codec.max-in-memory-size` (Boot 3 name, silently ignored) to `spring.http.codecs.max-in-memory-size`, so the 11 MB limit now applies instead of the 256 KB default. Added `CodecLimitTest`.
