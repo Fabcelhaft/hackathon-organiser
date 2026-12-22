@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- CI: pin all GitHub Actions to full commit SHAs (version kept in trailing comment); add Dependabot config for `github-actions` and `maven`.
+
 - Spring Boot 4.1.1 → 4.2.1 (brings Spring Framework 7.1).
 - commonmark, commonmark-ext-autolink, commonmark-ext-gfm-tables 0.24.0 → 0.33.0.
 - owasp-java-html-sanitizer 20260101.1 → 20261110.1.
