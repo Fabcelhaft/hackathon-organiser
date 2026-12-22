@@ -36,8 +36,10 @@ spring:
   # still enforced by ContentImageService. An upload above this buffer fails in the codec with the
   # framework's own error rather than the friendly message; that only affects files more than 1 MB
   # past the stated cap.
-  codec:
-    max-in-memory-size: 11MB
+  # Boot 4 name; the Boot 3 name `spring.codec.*` is silently ignored (see CodecLimitTest).
+  http:
+    codecs:
+      max-in-memory-size: 11MB
   webflux:
     multipart:
       # Spring Framework 7.1 caps the disk a multipart part may spill to at 1 MB by default, which
