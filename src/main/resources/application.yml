@@ -38,6 +38,12 @@ spring:
   # past the stated cap.
   codec:
     max-in-memory-size: 11MB
+  webflux:
+    multipart:
+      # Spring Framework 7.1 caps the disk a multipart part may spill to at 1 MB by default, which
+      # would turn a 5 MB / 10 MB upload into a 500 before the service can reject it with its
+      # friendly message. Keep it aligned with the in-memory limit above.
+      max-disk-usage-per-part: 11MB
 
 management:
   endpoints:

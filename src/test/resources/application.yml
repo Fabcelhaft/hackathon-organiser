@@ -26,6 +26,11 @@ spring:
   sql:
     init:
       mode: always
+  # Mirrors src/main/resources/application.yml: Spring Framework 7.1 caps multipart disk usage per
+  # part at 1 MB by default, which would 500 the oversize-upload ITs before the service validates.
+  webflux:
+    multipart:
+      max-disk-usage-per-part: 11MB
   security:
     oauth2:
       client:

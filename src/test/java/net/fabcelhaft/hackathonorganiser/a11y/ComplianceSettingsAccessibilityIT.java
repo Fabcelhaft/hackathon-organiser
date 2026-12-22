@@ -176,7 +176,8 @@ class ComplianceSettingsAccessibilityIT {
         assertThat(seriousOrCritical)
                 .withFailMessage(() -> label + " has critical/serious WCAG 2.1 AA violations: "
                         + seriousOrCritical.stream()
-                                .map(rule -> rule.getId() + " (" + rule.getImpact() + "): " + rule.getHelp())
+                                .map(rule -> rule.getId() + " (" + rule.getImpact() + "): " + rule.getHelp()
+                                        + " " + rule.getNodes().stream().map(n -> n.getHtml()).toList())
                                 .collect(Collectors.joining("; ")))
                 .isEmpty();
     }

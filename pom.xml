@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -20,6 +20,33 @@
     <properties>
         <java.version>25</java.version>
     </properties>
+
+    <!-- Security pins for transitive deps with open HIGH advisories (FAB-17). Remove once the
+         Spring Boot BOM / upstream libraries ship fixed versions. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.ongres.scram</groupId>
+                <artifactId>scram-client</artifactId>
+                <version>3.3</version> <!-- GHSA-p9jg-fcr6-3mhf -->
+            </dependency>
+            <dependency>
+                <groupId>com.ongres.scram</groupId>
+                <artifactId>scram-common</artifactId>
+                <version>3.3</version> <!-- GHSA-p9jg-fcr6-3mhf -->
+            </dependency>
+            <dependency>
+                <groupId>at.yawk.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>1.11.4</version> <!-- GHSA-mcr4-qmvw-px4g -->
+            </dependency>
+            <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>1.1.10.9</version> <!-- GHSA-gwq9-9ffj-mvrv, GHSA-q233-g92q-qxp6 -->
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -55,7 +82,7 @@
         <dependency>
             <groupId>org.commonmark</groupId>
             <artifactId>commonmark</artifactId>
-            <version>0.24.0</version>
+            <version>0.33.0</version>
         </dependency>
         <!-- Feature 010 (research.md §1): bare-URL autolinking, so a web address typed plainly
              into a Topic description (or a Content Page) becomes a link. Wraps autolink-java,
@@ -65,19 +92,19 @@
         <dependency>
             <groupId>org.commonmark</groupId>
             <artifactId>commonmark-ext-autolink</artifactId>
-            <version>0.24.0</version>
+            <version>0.33.0</version>
         </dependency>
         <!-- GFM pipe tables (| a | b |), which core commonmark does not parse. The emitted
              table elements are allowed through by the sanitizer's built-in Sanitizers.TABLES. -->
         <dependency>
             <groupId>org.commonmark</groupId>
             <artifactId>commonmark-ext-gfm-tables</artifactId>
-            <version>0.24.0</version>
+            <version>0.33.0</version>
         </dependency>
         <dependency>
             <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
             <artifactId>owasp-java-html-sanitizer</artifactId>
-            <version>20260101.1</version>
+            <version>20261110.1</version>
         </dependency>
 
         <!-- Feature 007 (Event Notification System): lean producer-only Kafka client for
@@ -115,7 +142,7 @@
         <dependency>
             <groupId>com.microsoft.playwright</groupId>
             <artifactId>playwright</artifactId>
-            <version>1.64.0</version>
+            <version>1.66.1</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -193,7 +220,7 @@
             <plugin>
                 <groupId>com.googlecode.maven-download-plugin</groupId>
                 <artifactId>download-maven-plugin</artifactId>
-                <version>1.9.0</version>
+                <version>1.13.0</version>
                 <executions>
                     <execution>
                         <id>fetch-pico-css</id>
