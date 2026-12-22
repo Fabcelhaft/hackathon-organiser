@@ -34,10 +34,7 @@
             <!--/* FR-007: the state is carried by the glyph (filled vs outlined triangle) as well as
                  by colour, so it survives a greyscale render and colour-vision differences. */-->
             <span class="vote-glyph" aria-hidden="true" th:text="${viewerHasUpvoted} ? '▲' : '△'">△</span>
-            <!--/* The count is aria-hidden too: the button's aria-label overrides its content for
-                 assistive tech anyway, and axe 4.14's label-content-name-mismatch (WCAG 2.5.3)
-                 flags any visible, non-hidden text that is not part of the accessible name. */-->
-            <span data-vote-count aria-hidden="true" th:text="${upvoteCount}">0</span>
+            <span data-vote-count th:text="${upvoteCount}">0</span>
         </button>
     </form>
 </th:block>
