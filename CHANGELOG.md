@@ -29,5 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Uploads of up to the documented size limits no longer fail: Spring Framework 7.1 caps the
   disk a multipart part may spill to at 1 MB by default, so `spring.webflux.multipart.max-disk-usage-per-part`
   is now set to 11MB (matching the in-memory codec limit).
+
 - Vote buttons now satisfy the axe `label-content-name-mismatch` rule (WCAG 2.5.3): the `aria-label` ends with the
   visible count, e.g. `Upvote <topic>, 3 upvotes`; `topic-vote.js` keeps it in step on optimistic updates.
+- Codec in-memory limit: renamed `spring.codec.max-in-memory-size` (Boot 3 name, silently ignored) to `spring.http.codecs.max-in-memory-size`, so the 11 MB limit now applies instead of the 256 KB default. Added `CodecLimitTest`.
