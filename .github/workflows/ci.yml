@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 25 (Temurin)
         uses: actions/setup-java@v5
@@ -57,7 +57,7 @@ jobs:
       packages: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The Dockerfile is single-stage and copies target/*.jar, so the JAR must be restored
       # into the build context before `docker build` runs.
