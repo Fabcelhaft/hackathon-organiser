@@ -113,7 +113,7 @@ class TopicUpvoteManagementIT {
         assertThat(body)
                 .withFailMessage("the fragment must carry the post-action state, not the pre-action one")
                 .contains("aria-pressed=\"true\"")
-                .contains("aria-label=\"Withdraw upvote for " + topic.getName() + "\"")
+                .contains("aria-label=\"Withdraw upvote for " + topic.getName() + ", 1 upvote\"")
                 .contains("/topics/" + topic.getId() + "/unupvote");
         assertThat(upvoteCount(topic.getId())).isEqualTo(1);
     }
@@ -138,7 +138,7 @@ class TopicUpvoteManagementIT {
                 .getResponseBody();
 
         assertThat(body).contains("aria-pressed=\"false\"");
-        assertThat(body).contains("aria-label=\"Upvote " + topic.getName() + "\"");
+        assertThat(body).contains("aria-label=\"Upvote " + topic.getName() + ", 0 upvotes\"");
         assertThat(body).contains("/topics/" + topic.getId() + "/upvote");
         assertThat(upvoteCount(topic.getId())).isZero();
     }

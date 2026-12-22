@@ -478,7 +478,7 @@ class HomeControllerIT {
         String before = homeBody(voter);
 
         assertThat(before).contains("aria-pressed=\"false\"");
-        assertThat(before).contains("aria-label=\"Upvote " + topic.getName() + "\"");
+        assertThat(before).contains("aria-label=\"Upvote " + topic.getName() + ", 0 upvotes\"");
         assertThat(before)
                 .withFailMessage("exactly one vote form per row (FR-005)")
                 .containsOnlyOnce("data-vote-form");
@@ -487,7 +487,7 @@ class HomeControllerIT {
         String after = homeBody(voter);
 
         assertThat(after).contains("aria-pressed=\"true\"");
-        assertThat(after).contains("aria-label=\"Withdraw upvote for " + topic.getName() + "\"");
+        assertThat(after).contains("aria-label=\"Withdraw upvote for " + topic.getName() + ", 1 upvote\"");
         assertThat(after).contains("/topics/" + topic.getId() + "/unupvote");
     }
 
