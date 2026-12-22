@@ -40,7 +40,7 @@ jobs:
       # Publishing the exact JAR that the tests ran against, rather than rebuilding it in the
       # next job, is what makes the local build and the CI build byte-identical (SC-005).
       - name: Upload application JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-jar
           path: target/*.jar
