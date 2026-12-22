@@ -300,7 +300,7 @@ class TopicOverviewManagementIT {
         String before = overviewBody(voter);
 
         assertThat(before).contains("aria-pressed=\"false\"");
-        assertThat(before).contains("aria-label=\"Upvote " + topic.getName() + "\"");
+        assertThat(before).contains("aria-label=\"Upvote " + topic.getName() + ", 0 upvotes\"");
         assertThat(before)
                 .withFailMessage("exactly one vote form per row (FR-005)")
                 .containsOnlyOnce("data-vote-form");
@@ -310,7 +310,7 @@ class TopicOverviewManagementIT {
         String after = overviewBody(voter);
 
         assertThat(after).contains("aria-pressed=\"true\"");
-        assertThat(after).contains("aria-label=\"Withdraw upvote for " + topic.getName() + "\"");
+        assertThat(after).contains("aria-label=\"Withdraw upvote for " + topic.getName() + ", 1 upvote\"");
         assertThat(after)
                 .withFailMessage("the voted state must post to the withdraw action (FR-006)")
                 .contains("/topics/" + topic.getId() + "/unupvote");

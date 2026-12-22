@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - commonmark, commonmark-ext-autolink, commonmark-ext-gfm-tables 0.24.0 → 0.33.0.
 - owasp-java-html-sanitizer 20260101.1 → 20261110.1.
 - Playwright (test scope) 1.64.0 → 1.66.1.
+- axe-core Playwright (test scope) 4.10.1 → 4.14.1.
 - download-maven-plugin 1.9.0 → 1.13.0.
 - GitHub Actions in `ci.yml`:
   - `actions/checkout` v4 → v7
@@ -28,8 +29,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Uploads of up to the documented size limits no longer fail: Spring Framework 7.1 caps the
   disk a multipart part may spill to at 1 MB by default, so `spring.webflux.multipart.max-disk-usage-per-part`
   is now set to 11MB (matching the in-memory codec limit).
-- Vote buttons now satisfy the axe `label-content-name-mismatch` rule.
-
-### Deferred
-
-- axe-core Playwright integration stays on 4.10.1; the newer major bump is postponed.
+- Vote buttons now satisfy the axe `label-content-name-mismatch` rule (WCAG 2.5.3): the `aria-label` ends with the
+  visible count, e.g. `Upvote <topic>, 3 upvotes`; `topic-vote.js` keeps it in step on optimistic updates.

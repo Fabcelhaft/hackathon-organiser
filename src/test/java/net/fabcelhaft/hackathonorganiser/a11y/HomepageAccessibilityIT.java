@@ -225,7 +225,7 @@ class HomepageAccessibilityIT {
         assertThat(page.evaluate("() => window.__notReloaded === true"))
                 .withFailMessage("FR-006a: voting must not reload the page")
                 .isEqualTo(Boolean.TRUE);
-        assertThat(button.getAttribute("aria-label")).isEqualTo("Withdraw upvote for " + topic.getName());
+        assertThat(button.getAttribute("aria-label")).isEqualTo("Withdraw upvote for " + topic.getName() + ", 1 upvote");
         assertThat(page.evaluate("() => document.activeElement.hasAttribute('data-vote-button')"))
                 .withFailMessage("FR-006a: the focused control must survive the update")
                 .isEqualTo(Boolean.TRUE);
