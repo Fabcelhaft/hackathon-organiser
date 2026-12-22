@@ -5,7 +5,7 @@ A reactive Spring Boot service for organising hackathons.
 | | |
 |---|---|
 | Language | Java 25 (LTS) |
-| Framework | Spring Boot 4.1.1, Spring WebFlux |
+| Framework | Spring Boot 4.2.1, Spring WebFlux |
 | Database | PostgreSQL 18.6 via R2DBC (non-blocking) |
 | Build | Maven |
 | Image | `ghcr.io/fabcelhaft/hackathon-organiser` |
