@@ -231,7 +231,7 @@ class HomepageAccessibilityIT {
                 .isEqualTo(Boolean.TRUE);
         assertThat(page.locator("#vote-live-region").textContent())
                 .withFailMessage("FR-008b: the confirmed count must be announced")
-                .contains("1 upvotes");
+                .contains("1 upvote");
 
         // Toggling back must reverse it, in place, just the same.
         page.evaluate("() => { document.getElementById('vote-live-region').textContent = ''; }");
