@@ -28,7 +28,7 @@
             <dependency>
                 <groupId>com.ongres.scram</groupId>
                 <artifactId>scram-client</artifactId>
-                <version>3.3</version> <!-- GHSA-p9jg-fcr6-3mhf -->
+                <version>3.4</version> <!-- GHSA-p9jg-fcr6-3mhf -->
             </dependency>
             <dependency>
                 <groupId>com.ongres.scram</groupId>
