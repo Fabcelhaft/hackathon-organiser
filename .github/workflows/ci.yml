@@ -62,7 +62,7 @@ jobs:
       # The Dockerfile is single-stage and copies target/*.jar, so the JAR must be restored
       # into the build context before `docker build` runs.
       - name: Download application JAR
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: app-jar
           path: target
