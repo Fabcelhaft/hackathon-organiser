@@ -21,6 +21,33 @@
         <java.version>25</java.version>
     </properties>
 
+    <!-- Security pins for transitive deps with open HIGH advisories (FAB-17). Remove once the
+         Spring Boot BOM / upstream libraries ship fixed versions. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.ongres.scram</groupId>
+                <artifactId>scram-client</artifactId>
+                <version>3.3</version> <!-- GHSA-p9jg-fcr6-3mhf -->
+            </dependency>
+            <dependency>
+                <groupId>com.ongres.scram</groupId>
+                <artifactId>scram-common</artifactId>
+                <version>3.3</version> <!-- GHSA-p9jg-fcr6-3mhf -->
+            </dependency>
+            <dependency>
+                <groupId>at.yawk.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>1.11.4</version> <!-- GHSA-mcr4-qmvw-px4g -->
+            </dependency>
+            <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>1.1.10.9</version> <!-- GHSA-gwq9-9ffj-mvrv, GHSA-q233-g92q-qxp6 -->
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
