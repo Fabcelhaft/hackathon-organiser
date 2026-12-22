@@ -54,13 +54,6 @@
         };
     }
 
-    // WCAG 2.5.3: the aria-label ends with ", N upvote(s)" so the visible count is part of the
-    // accessible name; keep that suffix in step when the count changes optimistically.
-    function labelWithCount(label, count) {
-        var n = parseInt(count, 10);
-        return label.replace(/, \d+ upvotes?$/, ', ' + count + (n === 1 ? ' upvote' : ' upvotes'));
-    }
-
     function applyState(form, state) {
         var count = countNode(form);
         var button = buttonNode(form);
@@ -69,7 +62,9 @@
         }
         if (button) {
             button.setAttribute('aria-pressed', state.pressed);
-            button.setAttribute('aria-label', labelWithCount(state.label || button.getAttribute('aria-label') || '', state.count));
+            if (state.label) {
+                button.setAttribute('aria-label', state.label);
+            }
             button.className = state.cls;
             var glyph = button.querySelector('.vote-glyph');
             if (glyph) {
@@ -174,7 +169,7 @@
                 applyState(form, confirmed);
                 // FR-008d: only now, with the server's answer in hand, is anything announced.
                 announce((confirmed.pressed === 'true' ? 'Upvoted. ' : 'Upvote withdrawn. ')
-                    + (confirmed.label || ''));
+                    + (confirmed.label || '') + ' ' + confirmed.count + ' upvotes.');
             };
 
             request.onerror = function () {
